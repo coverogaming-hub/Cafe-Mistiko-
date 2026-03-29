@@ -1,0 +1,158 @@
+import React from "react";
+import { motion } from "framer-motion";
+
+const logo = "/logo.png";
+
+const dishes = [
+  {
+    name: "Saganaki (Flaming Greek Cheese)",
+    img: "https://images.unsplash.com/photo-1625944525903-3f0a7a6d9a1f?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Chicken Pesto Panini",
+    img: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Fried Calamari",
+    img: "https://images.unsplash.com/photo-1585238342028-4c0c5c3b2b9e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Greek Burger",
+    img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Wild Berry Crepe",
+    img: "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Lavender Latte",
+    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+  },
+];
+
+const fullMenu = [
+  { category: "Appetizers", items: ["Saganaki", "Fried Calamari", "Hummus & Pita"] },
+  { category: "Mains", items: ["Greek Burger", "Chicken Panini", "Lamb Gyro Plate"] },
+  { category: "Desserts", items: ["Wild Berry Crepe", "Baklava", "Gelato"] },
+  { category: "Drinks", items: ["Lavender Latte", "Iced Coffee", "Fresh Lemonade"] },
+];
+
+export default function CafeMistikoWebsite() {
+  return (
+    <div className="bg-black text-white font-sans">
+
+      {/* HERO */}
+      <section className="h-screen flex flex-col justify-center items-center text-center px-6">
+
+        <motion.img
+          src={logo}
+          alt="Cafe Mistiko Logo"
+          className="w-40 mb-6"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+        />
+
+        <h1 className="text-5xl font-bold text-red-500">
+          Cafe Mistiko
+        </h1>
+
+        <p className="mt-4 text-gray-300 max-w-xl">
+          Luxury Mediterranean cafe. Late nights. Real vibes.
+        </p>
+
+        <div className="mt-6 flex gap-4">
+          <a href="#menu">
+            <button className="bg-red-500 px-6 py-3 rounded-2xl font-semibold hover:scale-105 transition">
+              View Menu
+            </button>
+          </a>
+
+          <a href="#contact">
+            <button className="border border-red-500 px-6 py-3 rounded-2xl hover:bg-red-500 transition">
+              Visit Us
+            </button>
+          </a>
+        </div>
+      </section>
+
+      {/* MENU */}
+      <section id="menu" className="py-20 px-6 max-w-6xl mx-auto">
+        <h2 className="text-4xl text-center font-bold text-red-500">
+          Signature Dishes
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-8 mt-10">
+          {dishes.map((item, i) => (
+            <div key={i} className="bg-[#111] rounded-2xl overflow-hidden hover:scale-105 transition">
+              <img src={item.img} alt={item.name} className="h-48 w-full object-cover" />
+              <div className="p-4 text-center text-gray-200">
+                {item.name}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FULL MENU */}
+      <section id="full-menu" className="py-20 px-6 text-center bg-black">
+        <h2 className="text-4xl font-bold text-red-500">Full Menu</h2>
+
+        <div className="mt-10 grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {fullMenu.map((section, i) => (
+            <div key={i} className="bg-[#111] p-6 rounded-2xl">
+              <h3 className="text-xl text-red-400 mb-4">{section.category}</h3>
+              <ul className="space-y-2 text-gray-300">
+                {section.items.map((item, j) => (
+                  <li key={j}>• {item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FULL MENU BUTTON */}
+      <section className="text-center py-10">
+        <a href="#full-menu">
+          <button className="bg-red-500 px-8 py-3 rounded-2xl font-semibold hover:scale-105 transition">
+            View Full Menu
+          </button>
+        </a>
+      </section>
+
+      {/* REVIEWS */}
+      <section className="py-20 px-6 bg-[#111] text-center">
+        <h2 className="text-4xl font-bold text-red-500">Real Reviews</h2>
+        <div className="mt-10 space-y-6 max-w-2xl mx-auto text-gray-300">
+          <p>“Great atmosphere, delicious food, friendly staff.”</p>
+          <p>“The food is always good no matter the time of day.”</p>
+          <p>“Prices are crazy good for this quality.”</p>
+        </div>
+      </section>
+
+      {/* HOURS */}
+      <section className="py-20 text-center">
+        <h2 className="text-4xl text-red-500 font-bold">Hours</h2>
+        <div className="mt-6 text-gray-300 space-y-2">
+          <p>Saturday: 12 PM – 2 AM</p>
+          <p>Sunday: 12 PM – 1 AM</p>
+          <p>Monday–Thursday: 9 AM – 1 AM</p>
+          <p>Friday: 9 AM – 2 AM</p>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-20 text-center bg-red-500 text-black">
+        <h2 className="text-4xl font-bold">Pull Up To Mistiko</h2>
+        <p className="mt-4">Food. Vibes. Energy.</p>
+
+        <a href="tel:8475201892">
+          <button className="mt-6 bg-black text-white px-8 py-3 rounded-2xl hover:scale-105 transition">
+            Call Now (847-520-1892)
+          </button>
+        </a>
+      </section>
+
+    </div>
+  );
+}
